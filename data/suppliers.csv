@@ -1,0 +1,11 @@
+id,name,category,country,status,trust_score
+1,Acme Corporation,Raw Materials,India,Active,95.5
+2,Global Tech Supplies,Electronics,USA,Active,88.2
+3,Eastern Logistics,Logistics,Singapore,Inactive,72.0
+4,Prime Components,Electronics,Germany,Active,91.3
+5,Asia Pacific Traders,Raw Materials,China,Active,78.6
+6,Nordic Supplies,Logistics,Sweden,Inactive,65.4
+7,South American Exports,Raw Materials,Brazil,Active,83.7
+8,Middle East Trading,Electronics,UAE,Active,88.9
+9,African Resources,Raw Materials,Kenya,Inactive,61.2
+10,European Parts,Electronics,France,Active,92.1
