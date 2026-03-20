@@ -2,6 +2,8 @@ import os
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, when, round, avg, count
 import snowflake.connector
+from cryptography.hazmat.primitives import serialization
+
 
 def create_spark_session():
     """Create and return a Spark session."""
@@ -55,11 +57,21 @@ def load_to_snowflake(df, table_name):
     """Load PySpark DataFrame to Snowflake."""
     print(f"📤 Loading data to Snowflake table: {table_name}...")
 
-    # Get credentials from environment variables
+    private_key_str = os.environ["SNOWFLAKE_PRIVATE_KEY"]
+    private_key = serialization.load_pem_private_key(
+        private_key_str.encode(),
+        password=None
+    )
+    private_key_bytes = private_key.private_bytes(
+        encoding=serialization.Encoding.DER,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption()
+    )
+
     conn = snowflake.connector.connect(
         account=os.environ["SNOWFLAKE_ACCOUNT"],
         user=os.environ["SNOWFLAKE_USER"],
-        password=os.environ["SNOWFLAKE_PASSWORD"],
+        private_key=private_key_bytes,
         warehouse=os.environ["SNOWFLAKE_WAREHOUSE"],
         database=os.environ["SNOWFLAKE_DATABASE"],
         schema=os.environ["SNOWFLAKE_SCHEMA"]
